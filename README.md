@@ -5,8 +5,8 @@ Build, run and package a [Quarkus](https://quarkus.io) application from a
 Maven or Gradle process. The plugin runs Quarkus augmentation itself, so a `jvm/app` module becomes a fast-jar, an
 uber-jar, a native binary, a container image or a live-reload dev session.
 
-* Kotlin Toolchain: `0.12.2`
-* Quarkus: `3.39.4`
+* Kotlin Toolchain: `0.13.0`
+* Quarkus: `3.40.1.1`
 * Verified on macOS aarch64 with JDK 25
 
 ```
@@ -45,7 +45,7 @@ plugins:
 product: jvm/app
 
 dependencies:
-  - bom: io.quarkus.platform:quarkus-bom:3.39.4
+  - bom: io.quarkus.platform:quarkus-bom:3.40.1.1
   - io.quarkus:quarkus-rest
   - io.quarkus:quarkus-kotlin
 
@@ -110,7 +110,7 @@ as `quarkus-kubernetes`.
 | You configure | Maven (`pom.xml`) | Gradle (`build.gradle`) | Here (`module.yaml`) |
 |---|---|---|---|
 | Extensions | `<dependency>` | `implementation(...)` | `dependencies:` |
-| Platform BOM | `<dependencyManagement>` import | `enforcedPlatform(...)` | `- bom: io.quarkus.platform:quarkus-bom:3.39.4` |
+| Platform BOM | `<dependencyManagement>` import | `enforcedPlatform(...)` | `- bom: io.quarkus.platform:quarkus-bom:3.40.1.1` |
 | A local module | `<dependency>` on a sibling | `project(":lib")` | `- //lib` |
 | Build-time Quarkus properties | `<properties>` | `quarkus { quarkusBuildProperties }` | `plugins.quarkus.buildProperties` |
 | Runner jar name | `<finalName>` | `quarkus { finalName }` | `plugins.quarkus.finalName` |
@@ -146,7 +146,7 @@ reference exposes the test classpath. So the test framework belongs in `dependen
 ```yaml
 dependencies:
   - io.quarkus:quarkus-junit                    # not quarkus-junit5
-  - io.quarkus:quarkus-bootstrap-core:3.39.4    # dropped from quarkus-junit's own graph
+  - io.quarkus:quarkus-bootstrap-core:3.40.1.1    # dropped from quarkus-junit's own graph
   - io.rest-assured:rest-assured
 ```
 
