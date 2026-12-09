@@ -147,8 +147,9 @@ reference exposes the test classpath. So the test framework belongs in `dependen
 dependencies:
   - io.quarkus:quarkus-junit                    # not quarkus-junit5
   - io.quarkus:quarkus-bootstrap-core:3.40.1.1    # dropped from quarkus-junit's own graph
-  - io.rest-assured:rest-assured
 ```
+
+The sample sends its HTTP request with the JDK client. KTC 0.14.1 cannot resolve the Gradle capabilities declared by REST Assured’s Groovy dependencies (KTC-5532).
 
 The plugin supplies the serialized application model and its system properties, including `TEST_TO_MAIN_MAPPINGS`
 with the host platform's path separators. This requires Quarkus 3.39.4 or newer
