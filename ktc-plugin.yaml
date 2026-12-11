@@ -2,4 +2,5 @@ schemaVersion: 1
 plugins:
   quarkus:
     module: plugins/quarkus
+    testedKtcVersions: ["0.14.1", "0.15.0"]
     licenseFiles: [LICENSE]

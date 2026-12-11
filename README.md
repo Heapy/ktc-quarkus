@@ -5,7 +5,7 @@ Build, run and package a [Quarkus](https://quarkus.io) application from a
 Maven or Gradle process. The plugin runs Quarkus augmentation itself, so a `jvm/app` module becomes a fast-jar, an
 uber-jar, a native binary, a container image or a live-reload dev session.
 
-* Kotlin Toolchain: `0.14.1`
+* Kotlin Toolchain: `0.15.0`
 * Quarkus: `3.40.1.1`
 * Verified on macOS aarch64 with JDK 25
 
@@ -17,6 +17,14 @@ plugins/quarkus/          # the build plugin
 ```
 
 ## Install
+
+With [ktc-plugins](https://github.com/Heapy/ktc-plugins) 0.4.0 or later, run the following command from the consumer project.
+
+```shell
+./ktc-plugins add Heapy/ktc-quarkus --tag v0.1.2 --enable-in app
+```
+
+For manual installation, follow the steps below.
 
 The toolchain cannot publish build plugins yet
 ([KTC-4871](https://youtrack.jetbrains.com/issue/KTC-4871)), so the plugin lives in your project.
